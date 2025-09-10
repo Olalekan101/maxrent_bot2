@@ -36,7 +36,7 @@
         <!-- Main Content -->
         <div class="lg:col-span-2 space-y-8">
             <!-- Images -->
-            @if(count($house->images) > 0)
+            {{-- @if(count($house->images) > 0)
                 <div class="bg-white shadow rounded-lg overflow-hidden">
                     <div class="p-6">
                         <h3 class="text-lg font-medium text-gray-900 mb-4">Property Images ({{ count($house->images) }})</h3>
@@ -71,7 +71,50 @@
                         </div>
                     </div>
                 </div>
+            @endif --}}
+
+            <!-- Images -->
+@if(count($house->images) > 0)
+    <div class="bg-white shadow rounded-lg overflow-hidden">
+        <div class="p-6">
+            <h3 class="text-lg font-medium text-gray-900 mb-4">Property Images ({{ count($house->images) }})</h3>
+            
+            <!-- Main Image -->
+            <div class="mb-4">
+                <img id="main-image" 
+                     src="{{ $house->images[0] }}" 
+                     alt="Main Property Image" 
+                     class="w-full h-96 object-cover rounded-lg border border-gray-300"
+                     onerror="this.src='{{ asset('images/no-image-placeholder.jpg') }}'; this.onerror=null;">
+            </div>
+            
+            <!-- Thumbnail Grid -->
+            @if(count($house->images) > 1)
+                <div class="grid grid-cols-4 md:grid-cols-6 gap-2">
+                    @foreach($house->images as $index => $image)
+                        <img src="{{ $image }}" 
+                             alt="Property Image {{ $index + 1 }}" 
+                             class="thumbnail w-full h-16 object-cover rounded cursor-pointer border-2 {{ $index === 0 ? 'border-indigo-500' : 'border-gray-300' }} hover:border-indigo-400 transition-colors"
+                             onclick="changeMainImage('{{ $image }}', this)"
+                             onerror="this.src='{{ asset('images/no-image-placeholder.jpg') }}'; this.onerror=null;">
+                    @endforeach
+                </div>
             @endif
+        </div>
+    </div>
+@else
+    <div class="bg-white shadow rounded-lg">
+        <div class="p-6">
+            <h3 class="text-lg font-medium text-gray-900 mb-4">Property Images</h3>
+            <div class="text-center py-8">
+                <svg class="w-16 h-16 mx-auto text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                </svg>
+                <p class="text-gray-500 mt-2">No images uploaded yet</p>
+            </div>
+        </div>
+    </div>
+@endif
 
             <!-- Description -->
             <div class="bg-white shadow rounded-lg">
@@ -228,18 +271,21 @@
 </div>
 
 <script>
-function changeMainImage(imageSrc, thumbnail) {
-    // Update main image
-    document.getElementById('main-image').src = imageSrc;
+function changeMainImage(imageSrc, thumbnailElement) {
+    const mainImage = document.getElementById('main-image');
     
-    // Update thumbnail borders
+    // Remove active border from all thumbnails
     document.querySelectorAll('.thumbnail').forEach(thumb => {
         thumb.classList.remove('border-indigo-500');
         thumb.classList.add('border-gray-300');
     });
     
-    thumbnail.classList.remove('border-gray-300');
-    thumbnail.classList.add('border-indigo-500');
+    // Add active border to clicked thumbnail
+    thumbnailElement.classList.add('border-indigo-500');
+    thumbnailElement.classList.remove('border-gray-300');
+    
+    // Change the main image
+    mainImage.src = imageSrc;
 }
 </script>
 @endsection

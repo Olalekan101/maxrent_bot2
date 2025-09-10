@@ -102,122 +102,94 @@
     </div>
 
     <!-- Houses List -->
-    <div class="bg-white shadow rounded-lg">
-        <div class="px-4 py-5 sm:p-6">
-            <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">Your Posted Houses</h3>
-            
-            @if($houses->count() > 0)
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    @foreach($houses as $house)
-                        <div class="bg-gray-50 rounded-lg p-4 border">
-                            @if(count($house->images) > 0)
-                                <img src="{{ asset('storage/' . $house->images[0]) }}" alt="House Image" class="w-full h-48 object-cover rounded-lg mb-4">
-                            @else
-                                <div class="w-full h-48 bg-gray-200 rounded-lg mb-4 flex items-center justify-center">
-                                    <span class="text-gray-400">No Image</span>
-                                </div>
-                            @endif
+   <div class="bg-white shadow rounded-lg">
+    <div class="px-4 py-5 sm:p-6">
+        <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">Your Posted Houses</h3>
+        
+        @if($houses->count() > 0)
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                @foreach($houses as $house)
+                    <div class="bg-gray-50 rounded-lg p-4 border">
+                        @if(count($house->images) > 0)
+                            <img src="{{ $house->images[0] }}" 
+                                 alt="House Image" 
+                                 class="w-full h-48 object-cover rounded-lg mb-4"
+                                 onerror="this.src='{{ asset('images/no-image-placeholder.jpg') }}'; this.onerror=null;">
+                        @else
+                            <div class="w-full h-48 bg-gray-200 rounded-lg mb-4 flex items-center justify-center">
+                                <span class="text-gray-400">No Image</span>
+                            </div>
+                        @endif
+                        
+                        <div class="space-y-2">
+                            <h4 class="font-semibold text-gray-900">{{ ucfirst(str_replace('_', ' ', $house->property_type)) }}</h4>
+                            <p class="text-sm text-gray-600">{{ Str::limit($house->description, 100) }}</p>
+                            <p class="text-sm text-gray-500">{{ $house->location }}</p>
+                            <p class="text-lg font-bold text-indigo-600">₦{{ $house->total_price }}</p>
                             
-                            <div class="space-y-2">
-                                <h4 class="font-semibold text-gray-900">{{ ucfirst(str_replace('_', ' ', $house->property_type)) }}</h4>
-                                <p class="text-sm text-gray-600">{{ Str::limit($house->description, 100) }}</p>
-                                <p class="text-sm text-gray-500">{{ $house->location }}</p>
-                                <p class="text-lg font-bold text-indigo-600">₦{{ $house->total_price }}</p>
+                            <div class="flex space-x-2 mt-2">
+                                @if($house->approved)
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                        Approved
+                                    </span>
+                                @else
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                                        Pending Approval
+                                    </span>
+                                @endif
                                 
-                                <div class="flex space-x-2 mt-2">
-                                    @if($house->approved)
-                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                                            Approved
-                                        </span>
-                                    @else
-                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
-                                            Pending Approval
-                                        </span>
-                                    @endif
-                                    
-                                    @if($house->available)
-                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                                            Available
-                                        </span>
-                                    @else
-                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
-                                            Not Available
-                                        </span>
-                                    @endif
-                                </div>
-{{--                                 
-                                <div class="flex space-x-2 mt-4">
-                                    <a href="{{ route('agent.houses.show', $house) }}" class="text-indigo-600 hover:text-indigo-900 text-sm">View</a>
-                                    <a href="{{ route('agent.houses.edit', $house) }}" class="text-green-600 hover:text-green-900 text-sm">Edit</a>
-                                    <form action="{{ route('agent.houses.destroy', $house) }}" method="POST" class="inline" onsubmit="return confirm('Are you sure you want to delete this house?')">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="text-red-600 hover:text-red-900 text-sm">Delete</button>
-                                    </form>
-                                </div> --}}
-                                <div class="flex space-x-2 mt-2">
-    @if($house->approved)
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-            Approved
-        </span>
-    @else
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
-            Pending Approval
-        </span>
-    @endif
-    
-    @if($house->available)
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-            Available
-        </span>
-    @else
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
-            Not Available
-        </span>
-    @endif
-</div>
+                                @if($house->available)
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                                        Available
+                                    </span>
+                                @else
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+                                        Not Available
+                                    </span>
+                                @endif
+                            </div>
 
-<div class="flex space-x-2 mt-4">
-    <a href="{{ route('agent.houses.show', $house) }}" class="text-indigo-600 hover:text-indigo-900 text-sm">View</a>
-    <a href="{{ route('agent.houses.edit', $house) }}" class="text-green-600 hover:text-green-900 text-sm">Edit</a>
-    
-    @if($house->approved)
-        <form action="{{ route('agent.houses.toggle-availability', $house) }}" method="POST" class="inline">
-            @csrf
-            <button type="submit" class="text-{{ $house->available ? 'orange' : 'blue' }}-600 hover:text-{{ $house->available ? 'orange' : 'blue' }}-900 text-sm">
-                {{ $house->available ? 'Mark Unavailable' : 'Mark Available' }}
-            </button>
-        </form>
-    @endif
-    
-    <form action="{{ route('agent.houses.destroy', $house) }}" method="POST" class="inline" onsubmit="return confirm('Are you sure you want to delete this house?')">
-        @csrf
-        @method('DELETE')
-        <button type="submit" class="text-red-600 hover:text-red-900 text-sm">Delete</button>
-    </form>
-</div>
+                            <div class="flex space-x-2 mt-4">
+                                <a href="{{ route('agent.houses.show', $house) }}" class="text-indigo-600 hover:text-indigo-900 text-sm">View</a>
+                                <a href="{{ route('agent.houses.edit', $house) }}" class="text-green-600 hover:text-green-900 text-sm">Edit</a>
+                                
+                                @if($house->approved)
+                                    <form action="{{ route('agent.houses.toggle-availability', $house) }}" method="POST" class="inline">
+                                        @csrf
+                                        <button type="submit" class="text-{{ $house->available ? 'orange' : 'blue' }}-600 hover:text-{{ $house->available ? 'orange' : 'blue' }}-900 text-sm">
+                                            {{ $house->available ? 'Mark Unavailable' : 'Mark Available' }}
+                                        </button>
+                                    </form>
+                                @endif
+                                
+                                <form action="{{ route('agent.houses.destroy', $house) }}" method="POST" class="inline" onsubmit="return confirm('Are you sure you want to delete this house?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="text-red-600 hover:text-red-900 text-sm">Delete</button>
+                                </form>
                             </div>
                         </div>
-                    @endforeach
-                </div>
-            @else
-                <div class="text-center py-8">
-                    <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z"></path>
-                    </svg>
-                    <h3 class="mt-2 text-sm font-medium text-gray-900">No houses posted</h3>
-                    <p class="mt-1 text-sm text-gray-500">Get started by posting your first house.</p>
-                    <div class="mt-6">
-                        <a href="{{ route('agent.houses.create') }}" class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
-                            </svg>
-                            Post House
-                        </a>
                     </div>
+                @endforeach
+            </div>
+        @else
+            <div class="text-center py-8">
+                <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z"></path>
+                </svg>
+                <h3 class="mt-2 text-sm font-medium text-gray-900">No houses posted</h3>
+                <p class="mt-1 text-sm text-gray-500">Get started by posting your first house.</p>
+                <div class="mt-6">
+                    <a href="{{ route('agent.houses.create') }}" class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                        </svg>
+                        Post House
+                    </a>
                 </div>
-            @endif
-        </div>
+            </div>
+        @endif
     </div>
+</div>
 </div>
 @endsection

@@ -26,7 +26,8 @@ class HouseController extends Controller
     public function index()
     {
         $agent = Auth::guard('agent')->user();
-        $houses = $agent->houses()->latest()->get();
+        $houses =     $houses = House::where('agent_user_id', $agent->id)->latest()->get();
+
         
         return view('agent.houses.index', compact('houses'));
     }

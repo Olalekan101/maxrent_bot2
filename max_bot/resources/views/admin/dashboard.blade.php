@@ -86,7 +86,7 @@
                             @foreach($recentHouses as $house)
                                 <div class="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg">
                                     @if(count($house->images) > 0)
-                                        <img src="{{ asset('storage/' . $house->images[0]) }}" alt="House" class="w-16 h-16 object-cover rounded-lg">
+                                        <img src="{{ $house->images[0] }}" alt="House" class="w-16 h-16 object-cover rounded-lg">
                                     @else
                                         <div class="w-16 h-16 bg-gray-200 rounded-lg flex items-center justify-center">
                                             <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
